@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Adriana 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffe3ee;--bg2:#ffc2d9;--card:#ffffffd9;--ink:#5a2342;--accent:#ff5c8a;--accent2:#ff8fb1;--soft:#b5577f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1020;--bg2:#4a1a35;--card:#3a1a2ccc;--ink:#ffe3ee;--accent:#ff6f9a;--accent2:#ff9ab9;--soft:#ffb3cd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a1020;--bg2:#4a1a35;--card:#3a1a2ccc;--ink:#ffe3ee;--accent:#ff6f9a;--accent2:#ff9ab9;--soft:#ffb3cd;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-user-select:none;user-select:none}
+.card{position:relative;z-index:2;width:min(92vw,440px);min-height:380px;background:var(--card);backdrop-filter:blur(8px);border-radius:28px;padding:34px 26px 28px;text-align:center;box-shadow:0 20px 60px #ff5c8a40;display:flex;flex-direction:column;justify-content:center}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(26px,7.5vw,38px);margin:8px 0;color:var(--accent);line-height:1.25}
+p{font-size:18px;line-height:1.55;margin:8px 0 20px;color:var(--soft);font-weight:500}
+.big{font-size:68px;display:block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) scale(1.06)}}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 28px;font-size:18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 22px #ff5c8a55;transition:transform .2s,opacity .4s}
+button:active{transform:scale(.95)}
+#no{background:#9b8a94;box-shadow:none}
+.row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:90px}
+.step{display:none}.step.on{display:block;animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.dots{position:absolute;top:14px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--accent2);opacity:.3;transition:.4s}
+.dots i.a{opacity:1;transform:scale(1.3)}
+.tw{min-height:110px;font-size:20px}
+.hide{opacity:0;pointer-events:none}
+.h{position:fixed;top:105%;z-index:1;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-125vh) rotate(40deg);opacity:.2}}
+#field{position:relative;height:250px;border-radius:20px;background:#ffffff40;overflow:hidden;touch-action:manipulation;margin-top:6px}
+.f{position:absolute;top:-40px;font-size:36px;cursor:pointer;animation:fall linear forwards}
+@keyframes fall{to{top:260px}}
+.pop{animation:pop .3s forwards}
+@keyframes pop{to{transform:scale(2);opacity:0}}
+.score{font-weight:700;font-size:20px;color:var(--accent)}
+#env{font-size:90px;cursor:pointer;display:block;animation:bob 1.6s infinite}
+.letter{text-align:left;font-size:17px;line-height:1.65;color:var(--ink);max-height:42vh;overflow:auto;padding:4px 2px}
+.sig{font-family:'Pacifico',cursive;color:var(--accent);font-size:22px;text-align:right;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="dots" id="dots"></div>
+
+  <div class="step on" id="s0">
+    <span class="big">🌙</span>
+    <h1>Hola, <span class="nm"></span></h1>
+    <p>Hice algo pequeño para ti. Tómate un minutico, ¿sí?</p>
+    <button class="nx">Empezar ✨</button>
+  </div>
+
+  <div class="step" id="s1">
+    <span class="big">🌷</span>
+    <p class="tw" data-t="Hay personas que llegan y, sin darte cuenta, hacen tus días mucho más bonitos…"></p>
+    <button class="nx hide">Sigue ›</button>
+  </div>
+
+  <div class="step" id="s2">
+    <span class="big">😊</span>
+    <p class="tw" data-t="Tu risa, tu forma de ser, cómo logras que hasta un día normal se sienta especial."></p>
+    <button class="nx hide">Sigue ›</button>
+  </div>
+
+  <div class="step" id="s3">
+    <span class="big">💗</span>
+    <p>Antes de continuar, atrapa <b>7 corazones</b> para abrir lo que sigue.</p>
+    <div class="score"><span id="sc">0</span> / 7</div>
+    <div id="field"></div>
+  </div>
+
+  <div class="step" id="s4">
+    <p>¡Lo lograste! 🎉 Te dejé una carta…</p>
+    <span id="env">💌</span>
+    <p style="font-size:15px">(tócala)</p>
+  </div>
+
+  <div class="step" id="s5">
+    <div class="letter">
+      <b><span class="nm"></span>,</b><br>
+      Desde que te conocí, mis días tienen otro color. Me encanta hablar contigo, escucharte y descubrir cada cosa que te hace única. Contigo todo se siente fácil, bonito y de verdad.<br><br>
+      No sé si ya lo notaste, pero me importas muchísimo, y no quería seguir guardándolo.
+    </div>
+    <div class="sig">— <span class="me"></span></div>
+    <button class="nx" style="margin-top:16px">Hay una última cosa… 🥺</button>
+  </div>
+
+  <div class="step" id="s6">
+    <span class="big">🥹</span>
+    <h1 id="q"><span class="nm"></span>, ¿quieres ser mi novia?</h1>
+    <p id="sub">Prometo cuidarte, hacerte reír y quererte mucho.</p>
+    <div class="row">
+      <button id="yes">Sí 💖</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <div class="step" id="s7">
+    <span class="big">🎉</span>
+    <h1>¡Dijo que sí!</h1>
+    <p>Gracias por hacerme el chico más feliz del mundo, <span class="nm"></span>. Esto apenas empieza. 💕</p>
+    <div class="sig">— <span class="me"></span> ❤️</div>
+  </div>
+</div>
+<script>
+// ✏️ Personaliza aquí:
+var SU_NOMBRE="Adriana", MI_NOMBRE="Ever";
+document.querySelectorAll('.nm').forEach(function(e){e.textContent=SU_NOMBRE});
+document.querySelectorAll('.me').forEach(function(e){e.textContent=MI_NOMBRE});
+var $=function(i){return document.getElementById(i)};
+var steps=document.querySelectorAll('.step'),cur=0,total=steps.length-1;
+for(var d=0;d<total;d++)$('dots').appendChild(document.createElement('i'));
+function go(n){
+  steps[cur].classList.remove('on');cur=n;steps[cur].classList.add('on');
+  document.querySelectorAll('#dots i').forEach(function(x,i){x.classList.toggle('a',i===cur)});
+  var tw=steps[cur].querySelector('.tw');if(tw)type(tw);
+  if(cur===3)game();
+}
+function type(el){
+  var t=el.getAttribute('data-t'),i=0,b=steps[cur].querySelector('.nx');el.textContent='';
+  (function k(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(k,38)}else if(b)b.classList.remove('hide')})();
+}
+document.querySelectorAll('.nx').forEach(function(b){b.onclick=function(){go(cur+1)}});
+function heart(e){var h=document.createElement('div');h.className='h';h.textContent=e||['💖','💗','💕','🌸','💘'][Math.random()*5|0];
+h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*30)+'px';h.style.animationDuration=(5+Math.random()*6)+'s';
+document.body.appendChild(h);setTimeout(function(){h.remove()},11000)}
+setInterval(heart,900);
+/* mini juego */
+var got=0,timer=null;
+function game(){
+  var f=$('field');got=0;$('sc').textContent=0;
+  timer=setInterval(function(){
+    var e=document.createElement('div');e.className='f';e.textContent=['💖','💗','💕','💘'][Math.random()*4|0];
+    e.style.left=Math.random()*(f.clientWidth-44)+'px';e.style.animationDuration=(2.2+Math.random()*1.5)+'s';
+    var pick=function(ev){ev.preventDefault();if(e.dataset.d)return;e.dataset.d=1;e.classList.add('pop');got++;$('sc').textContent=got;
+      if(got>=7){clearInterval(timer);setTimeout(function(){go(4)},500)}};
+    e.addEventListener('pointerdown',pick);f.appendChild(e);setTimeout(function(){e.remove()},3800);
+  },650);
+}
+$('env').onclick=function(){go(5)};
+/* pregunta final */
+var msgs=["¿Segura? 🥺","Piénsalo bien…","Mira que soy muy lindo 😢","Porfa, porfa 🙏","Ese botón está dañado 😅","Mejor di que sí 💖"];
+var n=0,scale=1;
+function dodge(e){if(e)e.preventDefault();var b=$('no');b.style.position='fixed';
+b.style.left=Math.random()*(innerWidth-110)+'px';b.style.top=Math.random()*(innerHeight-60)+'px';
+$('sub').textContent=msgs[n%msgs.length];n++;scale=Math.min(scale+.18,2.4);$('yes').style.transform='scale('+scale+')';$('yes').style.margin='0 '+(scale*8)+'px'}
+$('no').addEventListener('mouseover',dodge);$('no').addEventListener('touchstart',dodge,{passive:false});$('no').onclick=dodge;
+$('yes').onclick=function(){$('no').style.display='none';go(7);for(var i=0;i<70;i++)setTimeout(function(){heart()},i*60)};
+go(0);
+</script>
+</body>
+</html>
